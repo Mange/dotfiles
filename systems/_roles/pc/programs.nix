@@ -44,10 +44,8 @@
 
     # Graphical
     dconf.enable = true;
-
-    niri = {
-      enable = true;
-    };
+    gphoto2.enable = true; # Access cameras, etc.
+    niri.enable = true;
 
     # Shell
     zsh.enable = true; # Thumbnail support for images
