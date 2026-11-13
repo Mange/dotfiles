@@ -25,6 +25,7 @@
         program = "difft";
         diff-args = [
           "--color=always"
+          "--width=$width"
           "$left"
           "$right"
         ];
