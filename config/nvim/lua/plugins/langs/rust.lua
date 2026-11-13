@@ -14,7 +14,7 @@ return {
   {
     "mrcjkb/rustaceanvim",
     ft = { "rust" },
-    version = "^8",
+    version = "^9",
     lazy = false,
     opts = {
       settings = {
