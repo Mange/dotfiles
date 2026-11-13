@@ -23,6 +23,7 @@ return {
   -- app where this problem manifests.
   enable_wayland = false,
   front_end = "WebGpu",
+  max_fps = 60,
 
   audible_bell = "Disabled",
 
