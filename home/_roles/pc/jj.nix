@@ -16,7 +16,6 @@
       };
 
       git = {
-        sign-on-push = true;
         colocate = false;
         private-commits = "description('wip:*') | description('private:*')";
       };
@@ -46,6 +45,7 @@
         # Basically: By default advance bookmarks to @, unless it's empty, in
         # which case advance to @-.
         bookmark-advance-to = "closest_pushable(@)";
+        sign-on-push = "~signed() & mine()";
       };
 
       revset-aliases = {

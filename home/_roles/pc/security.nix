@@ -40,9 +40,13 @@ in
     );
 
     packages = with pkgs; [
-      keybase-gui
+      # Marked as insecure.
+      # Known issues:
+      #  - EOL vendored Electron 39.2.7
+      # keybase-gui
+
       polkit_gnome
-      # libsecret
+      libsecret
     ];
   };
 

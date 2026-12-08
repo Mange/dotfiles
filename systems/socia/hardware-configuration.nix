@@ -1,14 +1,17 @@
 { lib, modulesPath, ... }:
 
 {
-  imports =
-    [ (modulesPath + "/installer/scan/not-detected.nix")
-    ];
+  imports = [
+    (modulesPath + "/installer/scan/not-detected.nix")
+  ];
 
   boot = {
     initrd = {
-      systemd.enable = true;
-      availableKernelModules = [ "nvme" "xhci_pci" "usbhid" ];
+      availableKernelModules = [
+        "nvme"
+        "xhci_pci"
+        "usbhid"
+      ];
       kernelModules = [ ];
       luks.devices."luksdev".device = "/dev/disk/by-uuid/4e672fc9-b117-48d6-99fc-d0e2a30d2af9";
     };
@@ -17,34 +20,34 @@
   };
 
   fileSystems = {
-    "/" =
-      { device = "/dev/disk/by-uuid/c3645fb2-e588-4b48-8c4c-d3e1e6cf4d50";
-        fsType = "btrfs";
-        options = [ "subvol=@nixroot" ];
-      };
+    "/" = {
+      device = "/dev/disk/by-uuid/c3645fb2-e588-4b48-8c4c-d3e1e6cf4d50";
+      fsType = "btrfs";
+      options = [ "subvol=@nixroot" ];
+    };
 
-    "/boot" =
-      { device = "/dev/disk/by-uuid/B27D-FD44";
-        fsType = "vfat";
-      };
+    "/boot" = {
+      device = "/dev/disk/by-uuid/B27D-FD44";
+      fsType = "vfat";
+    };
 
-    "/home" =
-      { device = "/dev/disk/by-uuid/c3645fb2-e588-4b48-8c4c-d3e1e6cf4d50";
-        fsType = "btrfs";
-        options = [ "subvol=@home" ];
-      };
+    "/home" = {
+      device = "/dev/disk/by-uuid/c3645fb2-e588-4b48-8c4c-d3e1e6cf4d50";
+      fsType = "btrfs";
+      options = [ "subvol=@home" ];
+    };
 
-    "/.snapshots" =
-      { device = "/dev/disk/by-uuid/c3645fb2-e588-4b48-8c4c-d3e1e6cf4d50";
-        fsType = "btrfs";
-        options = [ "subvol=@.snapshots" ];
-      };
+    "/.snapshots" = {
+      device = "/dev/disk/by-uuid/c3645fb2-e588-4b48-8c4c-d3e1e6cf4d50";
+      fsType = "btrfs";
+      options = [ "subvol=@.snapshots" ];
+    };
 
-    "/var/log" =
-      { device = "/dev/disk/by-uuid/c3645fb2-e588-4b48-8c4c-d3e1e6cf4d50";
-        fsType = "btrfs";
-        options = [ "subvol=@log" ];
-      };
+    "/var/log" = {
+      device = "/dev/disk/by-uuid/c3645fb2-e588-4b48-8c4c-d3e1e6cf4d50";
+      fsType = "btrfs";
+      options = [ "subvol=@log" ];
+    };
   };
 
   swapDevices = [ ];

@@ -3,7 +3,9 @@
     slack
     spotify
     telegram-desktop
-    discord-canary
+
+    # https://github.com/NixOS/nixpkgs/pull/596428
+    nixpkgs-master.discord-canary
   ];
 
   xdg.mimeApps.defaultApplications = {

@@ -20,7 +20,11 @@
     # (Last tested 2026-04-26)
     pkgs.nixos-stable.pgcli
     surrealist
-    surrealdb
+
+    # Old version even in unstable. Fails to compile on 2026-12-08. Probably
+    # not well maintained anymore. I'll just use it through Docker if I need it
+    # somewhere…
+    # surrealdb
   ];
 
   xdg.configFile."pgcli/config".text = /* ini */ ''
